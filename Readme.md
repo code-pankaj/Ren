@@ -117,3 +117,45 @@ This logic is created visually using connected nodes.
 - Retry and failure handling
 - User authentication
 - Microservices-based execution engine
+
+---
+
+## Local Development (Module 1)
+
+### Backend (Spring Boot)
+
+Prereqs: Java 21 + Maven.
+
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+To connect to MongoDB Atlas, set environment variables before running:
+
+```bash
+export MONGODB_URI='mongodb+srv://<username>:<password>@<cluster-host>/<db>?retryWrites=true&w=majority'
+export MONGODB_DATABASE='ren'
+```
+
+Alternative (recommended for local dev): put the values in
+`backend/src/main/resources/application-local.yml` (ignored by git) and run with the local profile:
+
+```bash
+cd backend
+SPRING_PROFILES_ACTIVE=local mvn spring-boot:run
+```
+
+Health check: http://localhost:8080/api/health
+
+### Frontend (React + Vite + Tailwind)
+
+```bash
+cd frontend
+bun install
+bun run dev
+```
+
+Dev URL: http://localhost:5173
+
+The frontend dev server proxies `/api/*` to the backend on `http://localhost:8080`.

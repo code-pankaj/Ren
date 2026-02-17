@@ -1,0 +1,81 @@
+###############################################################################
+# Secrets / env files
+###############################################################################
+.env
+.env.*
+application.yml
+
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+keystore*
+truststore*
+
+# Cloud / tool credentials
+**/service-account*.json
+**/google-credentials*.json
+**/firebase-adminsdk*.json
+
+###############################################################################
+# Frontend (Node/Vite/Bun)
+###############################################################################
+node_modules/
+dist/
+.vite/
+
+# Package manager noise
+.bun/
+.pnp.*
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+###############################################################################
+# Backend (Java/Maven/Spring)
+###############################################################################
+target/
+*.class
+
+# Spring local overrides (keep application.yml tracked)
+backend/src/main/resources/application-*.yml
+backend/src/main/resources/application-*.yaml
+
+###############################################################################
+# IDEs / editors
+###############################################################################
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+.vscode/
+!.vscode/extensions.json
+
+###############################################################################
+# OS
+###############################################################################
+.DS_Store
+Thumbs.db
+
+# Java / Maven
+target
+*.class
+
+# IDEs
+.idea
+*.iml
+.classpath
+.project
+.settings
+
+# OS
+.DS_Store
