@@ -1,161 +1,220 @@
 # Ren – Dynamic Workflow Automation Builder
 
-Ren is a **visual, node-based workflow automation system** that allows users to design and run automated workflows by connecting steps together on a canvas — similar to tools like n8n or Zapier.
+Ren is a **visual, node-based workflow automation system** that allows users to design and run automated workflows by connecting steps together on a whiteboard-style canvas — similar to tools like n8n or Zapier.
 
-Instead of writing code, users **draw logic visually**, configure each step, and watch the workflow execute in real time.
+Instead of writing code, users **draw logic visually**, configure each step, and watch the workflow execute in real time with hand-drawn, sketch-like aesthetics.
 
----
-
-## Project Overview
-
-Ren helps users:
-- Design workflows visually using nodes and connections
-- Configure logic such as conditions and triggers
-- Execute workflows step by step
-- View live execution status directly on the workflow canvas
-
-This project focuses on **system design**, **graph-based execution**, and **modular development** rather than simple CRUD operations.
+![Tech Stack](https://img.shields.io/badge/React-TypeScript-blue) ![Backend](https://img.shields.io/badge/Spring_Boot_3-Java_21-green) ![Database](https://img.shields.io/badge/MongoDB-Database-orange)
 
 ---
 
-## Key Concepts
+## ✨ Features
 
-- **Workflow as a Graph (DAG)**  
-  Each workflow is treated as a Directed Acyclic Graph:
-  - Nodes = workflow steps
-  - Edges = execution flow
+### Canvas & Visual Building
+- **Drag-and-drop** node creation from a palette
+- **Hand-drawn aesthetic** using rough.js for sketchy graphics
+- **Multiple node types**: Start, Action (Log/API/Email), Condition (If/Else), Trigger (Manual/Scheduled/Webhook)
+- **Zoom & pan** with minimap navigation
+- **Snap-to-grid** alignment
 
-- **Visual Logic Building**  
-  Users build automation by connecting nodes instead of writing code.
+### Workflow Management
+- Create, save, load, delete, and duplicate workflows
+- User-scoped workflows (each user sees only their own)
+- Node configuration panel with dynamic forms per node type
 
-- **Execution Engine**  
-  The backend reads the workflow graph and executes each step in order.
+### Execution Engine
+- **DAG-based execution** – traverses the workflow graph node by node
+- **Conditional branching** – If/Else decision nodes with configurable conditions
+- **Variable passing** between nodes
+- **Live visualization** – nodes glow green (success), red (failure), yellow (running) in real-time via WebSocket
 
-- **Live Visualization**  
-  Nodes change color during execution to show success or failure.
-
----
-
-## Tech Stack
-
-| Component | Technology | Purpose |
-|---------|-----------|---------|
-| Frontend | React.js | User interface |
-| Visual Engine | React Flow | Node-based canvas |
-| State Management | Zustand | Workflow state handling |
-| Backend | Spring Boot 3 | Workflow execution engine |
-| Database | MongoDB | Stores workflows as JSON |
-| Scheduler | Quartz | Time-based triggers |
-| Real-Time | WebSocket | Live execution updates |
+### Authentication
+- JWT-based authentication (register + login)
+- Spring Security backend protection
+- Persistent sessions (token stored in localStorage)
 
 ---
 
-## System Architecture (Simple Flow)
+## 🏗 Tech Stack
 
-1. User creates a workflow on the frontend canvas
-2. Workflow is converted into JSON
-3. Backend stores the workflow in MongoDB
-4. Execution Engine runs the workflow step by step
-5. WebSocket sends live execution updates
-6. Frontend highlights nodes in real time
-
----
-
-## Features
-
-- Drag-and-drop workflow canvas
-- Multiple node types (Start, Action, Condition, Trigger)
-- Node configuration panel (sidebar)
-- Save and load workflows
-- Manual, scheduled, and webhook triggers
-- Conditional execution paths (If / Else)
-- Live execution visualization (Green / Red nodes)
+| Layer | Technology | Purpose |
+|-------|-----------|---------|
+| Frontend | React 19 + TypeScript | UI framework |
+| Canvas | React Flow | Node-based graph editor |
+| Sketch UI | rough.js | Hand-drawn visual aesthetics |
+| State | Zustand | Lightweight state management |
+| Styling | Tailwind CSS 4 | Utility-first CSS |
+| Backend | Spring Boot 3.4 | REST API + execution engine |
+| Database | MongoDB | Document store for workflows |
+| Auth | JWT (jjwt) | Stateless authentication |
+| Real-time | WebSocket (STOMP) | Live execution updates |
+| Build | Vite + Maven | Frontend + backend builds |
 
 ---
 
-## 8-Week Development Plan
+## 📁 Project Structure
 
-| Week | Module |
-|----|-------|
-| Week 1 | Project setup & basic structure |
-| Week 2 | Workflow storage system |
-| Week 3 | Visual workflow canvas |
-| Week 4 | Node configuration panel |
-| Week 5 | Workflow execution engine |
-| Week 6 | Conditional logic |
-| Week 7 | Triggers & automation |
-| Week 8 | Live execution visualization |
-
----
-
-## Example Use Case
-
-**Daily Weather Automation**
-1. Trigger workflow every morning
-2. Fetch weather data from API
-3. If temperature > 30°C → send email
-4. Else → stop execution
-
-This logic is created visually using connected nodes.
-
----
-
-## Project Goals
-
-- Demonstrate system design skills
-- Apply graph traversal concepts
-- Build a modular backend architecture
-- Create an intuitive visual frontend
-- Provide real-time execution feedback
+```
+ren/
+├── frontend/                   # React + TypeScript frontend
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── canvas/         # React Flow custom nodes + palette + config
+│   │   │   ├── sidebar/        # Workflow list sidebar
+│   │   │   └── WorkflowCanvas.tsx
+│   │   ├── hooks/              # Custom hooks (WebSocket, etc.)
+│   │   ├── lib/                # API layer, env config
+│   │   ├── pages/              # Login, Register, Dashboard
+│   │   ├── state/              # Zustand stores
+│   │   ├── App.tsx
+│   │   └── main.tsx
+│   └── package.json
+│
+├── backend/                    # Spring Boot backend
+│   ├── src/main/java/com/ren/backend/
+│   │   ├── api/                # REST controllers
+│   │   ├── config/             # Security, WebSocket, MongoDB, seed data
+│   │   ├── dto/                # Request/Response DTOs
+│   │   ├── exception/          # Global exception handling
+│   │   ├── model/              # Domain models (Workflow, Node, Edge, User, Execution)
+│   │   ├── repository/         # MongoDB repositories
+│   │   ├── security/           # JWT provider + auth filter
+│   │   └── service/            # Business logic (Auth, Workflow, Execution)
+│   └── pom.xml
+│
+└── README.md
+```
 
 ---
 
-## Future Enhancements
+## 🚀 Getting Started
 
-- More node types (Slack, SMS, Database)
-- Workflow versioning
-- Retry and failure handling
-- User authentication
-- Microservices-based execution engine
+### Prerequisites
+- **Java 21** (JDK)
+- **Maven 3.9+**
+- **Node.js 20+** (or Bun)
+- **MongoDB** (local or Atlas)
 
----
-
-## Local Development (Module 1)
-
-### Backend (Spring Boot)
-
-Prereqs: Java 21 + Maven.
+### 1. Backend Setup
 
 ```bash
 cd backend
-mvn spring-boot:run
-```
 
-To connect to MongoDB Atlas, set environment variables before running:
-
-```bash
-export MONGODB_URI='mongodb+srv://<username>:<password>@<cluster-host>/<db>?retryWrites=true&w=majority'
+# Option A: Use environment variables
+export MONGODB_URI='mongodb://localhost:27017/ren'
 export MONGODB_DATABASE='ren'
-```
+export JWT_SECRET='your-secret-key-at-least-256-bits-long-change-in-production'
 
-Alternative (recommended for local dev): put the values in
-`backend/src/main/resources/application-local.yml` (ignored by git) and run with the local profile:
+mvn spring-boot:run
 
-```bash
-cd backend
+# Option B: Create local config (ignored by git)
+# Edit: src/main/resources/application-local.yml
+# Then run with:
 SPRING_PROFILES_ACTIVE=local mvn spring-boot:run
 ```
 
 Health check: http://localhost:8080/api/health
 
-### Frontend (React + Vite + Tailwind)
+### 2. Frontend Setup
 
 ```bash
 cd frontend
+
+# Install dependencies
 bun install
+# or: npm install
+
+# Start dev server
 bun run dev
+# or: npm run dev
 ```
 
 Dev URL: http://localhost:5173
 
-The frontend dev server proxies `/api/*` to the backend on `http://localhost:8080`.
+### 3. Demo Account
+
+On first run, the backend seeds a demo account:
+- **Email:** `demo@ren.dev`
+- **Password:** `password`
+
+---
+
+## 🔌 API Endpoints
+
+### Authentication
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/register` | Register new user |
+| POST | `/api/auth/login` | Login, returns JWT |
+
+### Workflows (🔒 Authenticated)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/workflows` | List user's workflows |
+| GET | `/api/workflows/:id` | Get workflow details |
+| POST | `/api/workflows` | Create workflow |
+| PUT | `/api/workflows/:id` | Update workflow |
+| DELETE | `/api/workflows/:id` | Delete workflow |
+| POST | `/api/workflows/:id/duplicate` | Duplicate workflow |
+
+### Execution (🔒 Authenticated)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/workflows/:id/execute` | Start execution (202 Accepted) |
+| GET | `/api/workflows/:id/execute` | Execution history |
+
+### WebSocket
+| Endpoint | Description |
+|----------|-------------|
+| `/ws` | STOMP endpoint (SockJS) |
+| `/topic/execution/{workflowId}` | Subscribe for live node status events |
+
+---
+
+## 🎨 Design Philosophy
+
+The UI follows a **whiteboard/sketchbook aesthetic**:
+- **Off-white/cream background** (#fdf6e3) – feels like paper
+- **Hand-drawn borders** via rough.js – imperfect, organic shapes
+- **Handwritten font** (Caveat) for headings – sketch-like feel
+- **Muted pastel colors** – gentle on the eyes
+- **Micro-animations** – smooth transitions, pulse on execution, shake on error
+- **Node shapes by type** – ellipses for start, rectangles for actions, diamonds for conditions
+
+---
+
+## 🧪 Example Use Case
+
+**Daily Weather Automation:**
+1. `Manual Trigger` → starts the workflow
+2. `API Call Node` → fetches weather data from API
+3. `Condition Node` → if temperature > 30°C
+4. `Email Node` (true branch) → sends heat alert
+5. `Log Node` (false branch) → logs "temperature normal"
+
+This is built entirely visually using drag-and-drop on the canvas.
+
+---
+
+## 📋 Development Modules (8-Week Plan)
+
+| Week | Module | Status |
+|------|--------|--------|
+| 1 | Project setup & basic structure | ✅ |
+| 2 | Workflow storage system (CRUD) | ✅ |
+| 3 | Visual workflow canvas | ✅ |
+| 4 | Node configuration panel | ✅ |
+| 5 | Workflow execution engine | ✅ |
+| 6 | Conditional logic & triggers | ✅ |
+| 7 | Triggers & automation | ✅ |
+| 8 | Live execution visualization | ✅ |
+
+---
+
+## 🔮 Future Enhancements
+
+- More node types (Slack, SMS, Database query)
+- Workflow versioning
+- Retry and failure handling
+- Collaborative editing (multi-user)
+- Microservices-based execution engine

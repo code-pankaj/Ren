@@ -1,2 +1,182 @@
 @import "tailwindcss";
 @import "reactflow/dist/style.css";
+
+/* ─── Design Tokens ─── */
+:root {
+  --color-cream: #fdf6e3;
+  --color-cream-dark: #f5ead0;
+  --color-ink: #3c3836;
+  --color-ink-light: #665c54;
+  --color-ink-muted: #928374;
+  --color-blue: #83a598;
+  --color-blue-light: #b8d4c8;
+  --color-green: #b8bb26;
+  --color-green-soft: #d5e8a0;
+  --color-orange: #fe8019;
+  --color-orange-soft: #fdd8a5;
+  --color-purple: #c4a2d3;
+  --color-purple-soft: #e0d2e8;
+  --color-red: #fb4934;
+  --color-red-soft: #f4c2be;
+  --color-yellow: #fabd2f;
+  --color-yellow-soft: #fef3c7;
+
+  --font-hand: 'Caveat', cursive;
+  --font-ui: 'Inter', sans-serif;
+
+  --shadow-sketch: 2px 3px 0px rgba(60, 56, 54, 0.08);
+  --shadow-card: 3px 4px 0px rgba(60, 56, 54, 0.06);
+
+  --radius-sketch: 6px;
+}
+
+/* ─── Base Reset ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-ui);
+  color: var(--color-ink);
+  background-color: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+/* ─── React Flow Overrides ─── */
+.react-flow__background {
+  background-color: var(--color-cream) !important;
+}
+
+.react-flow__minimap {
+  border-radius: 12px !important;
+  border: 2px solid var(--color-ink-muted) !important;
+  box-shadow: var(--shadow-sketch) !important;
+  background-color: var(--color-cream) !important;
+}
+
+.react-flow__controls {
+  border-radius: 12px !important;
+  border: 2px solid var(--color-ink-muted) !important;
+  box-shadow: var(--shadow-sketch) !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background-color: var(--color-cream) !important;
+  border-color: var(--color-ink-muted) !important;
+  color: var(--color-ink) !important;
+  font-family: var(--font-hand) !important;
+}
+
+.react-flow__controls-button:hover {
+  background-color: var(--color-cream-dark) !important;
+}
+
+.react-flow__edge-path {
+  stroke: var(--color-ink-muted) !important;
+  stroke-width: 2 !important;
+}
+
+.react-flow__handle {
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 50% !important;
+  border: 2px solid var(--color-ink-muted) !important;
+  background-color: var(--color-cream) !important;
+}
+
+.react-flow__handle:hover {
+  background-color: var(--color-blue) !important;
+  border-color: var(--color-ink) !important;
+}
+
+/* ─── Animations ─── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 187, 38, 0.3); }
+  50% { box-shadow: 0 0 16px 4px rgba(184, 187, 38, 0.3); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.animate-pulse-success {
+  animation: pulse-glow 1.5s ease-in-out 3;
+}
+
+.animate-shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+/* ─── Sketch-style Utilities ─── */
+.sketch-border {
+  border: 2px solid var(--color-ink-muted);
+  border-radius: var(--radius-sketch);
+}
+
+.sketch-card {
+  border: 2px solid var(--color-ink-muted);
+  border-radius: 12px;
+  background-color: white;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sketch-card:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 4px 6px 0px rgba(60, 56, 54, 0.1);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-ink-muted);
+  border-radius: 100px;
+}
